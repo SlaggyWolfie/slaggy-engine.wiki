@@ -24,6 +24,8 @@ However, space partitioning is still relevant, even in GPU calculations, as one 
 ### Loose Octrees
 
 # Methods
+## Goals
+The aim is to compare how effective the Octree, K-d tree and BSP trees are against each other.
 
 # Results
 
