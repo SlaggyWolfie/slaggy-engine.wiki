@@ -1,9 +1,13 @@
 ![Title Image (Octree Max Depth 3 with 100-ish objects)](https://i.imgur.com/ESrwThw.png)
 
 # Introduction
-Spatial partitioning has 
+Space partitioning, in relation to game and simulation development, has often been associated with collision detection, which owes its growth due to its involvement in computer graphics. A camera's view frustum is the most infamous example of this — it culls (or rather does not render) objects that are outside this frustum and thus saves processing power.
 
-## Motivation
+Many of the common partitioning systems are hierarchical data structures or trees. These trees divide space, often recursively, and sort points into the sub-spaces. This allows more efficient searching for a particular point in the tree, which can be expanded to a ray passing through the tree and narrowing down where it intersects, without causing a test with every single point in the tree. For example, in big O notation, this would mean reducing complexity from O(n) to O(log n) in respect to the number of dimensions.
+
+This paper will be exploring and comparing a few of the most commonly known ones, such as the Octree, the K-dimensional tree, and the Binary Space Partitioning tree. 
+
+*Evaluation Proposal:* Comparison of spatial partitioning techniques for use in collision detection.
 
 ## Justification
 
@@ -17,11 +21,11 @@ Spatial partitioning has
 
 # Additional Resources
 ## Video Recording of Performed Demos
-
 [![Video Title](http://img.youtube.com/vi/yTdDMxCpavI/0.jpg)](http://www.youtube.com/watch?v=yTdDMxCpavI "Spatial Partitioning Demo with various Trees and Depths | Octree, K-D Tree, & BSP Tree.")
 
 ## Download & Source 
 [Build & Results](https://github.com/SlaggyWolfie/slaggy-engine/releases/tag/sp-v0.2)
+
 [Source](https://github.com/SlaggyWolfie/slaggy-engine/tree/sp-v0.2)
 
 # Additional References
