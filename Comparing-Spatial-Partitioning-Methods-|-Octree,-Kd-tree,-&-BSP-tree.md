@@ -63,9 +63,19 @@ The BSP tree deviates by not splitting along a principal axis in the beginning. 
 ## Simulation
 The simulation consists of the tree's AABB serving as a cage for an increasing number of spheres up to 1000, where the spheres are given a random position, direction, and constant velocity within the cage. On collision with cage, the spheres bounce off, never leaving the cage. Their velocity relative to the axis they collide with is reflected and their position is clamped with the box. On collision with one another, the spheres also bounce off each another, reflecting their velocities.
 
-Tests are ran for 2000 frames each and the simulation advances 50 frames per second. Each frame the time required to calculate possible colliding pairs of spheres and the resulting amount of collision pairs is recorded, and the end of each test, the results and parameters used, in this case, tree type and depth, are output to a comma-separated value (CSV) file for further refinement and interpretation. All tests are ran with no rendering enabled save for using the console for tracking which tests are completed and how well they are proceeding and the window provided by GLFW for manually the simulation and the use of a timer to track the time for collisions tests.
+Tests are run for 2000 frames each and the simulation advances 50 frames per second. Each frame the time required to calculate possible colliding pairs of spheres and the resulting amount of collision pairs is recorded, and the end of each test, the results and parameters used, in this case, tree type and depth, are output to a comma-separated value (CSV) file for further refinement and interpretation. All tests are run with no rendering enabled save for using the console for tracking which tests are completed and how well they are proceeding and the window provided by GLFW for manually the simulation and the use of a timer to track the time for collisions tests.
 
 # Results
+
+Preliminary data, not shown here, and similar papers indicate that depths 3 and 7 are ideal for testing the trees shown here. Additionally, the trees will be compared against a base data set — in terms of the paper, it is an octree with a maximum depth allowed of 0, which results in one cell comparing every object against every other, in this case, O(n^2) complexity.
+
+## A Problem
+![Collision Pairs Calculation Time at Depth 3 | Hell](https://i.imgur.com/IWoebTE.png)
+*Figure 4. Collision Pairs Calculation Time at Depth 3*
+
+As Figure 4 demonstrates, the data gathered forms a jagged pattern and thus some results are obscured in part due to the graphing software. According to others, these results could be smoothed if the number of tests was not limited, and that the data would be improved via averaging a number of similar-resulting tests with identical parameters. <cite>
+
+For future graphs, some trees will be omitted
 
 # Discussion
 
