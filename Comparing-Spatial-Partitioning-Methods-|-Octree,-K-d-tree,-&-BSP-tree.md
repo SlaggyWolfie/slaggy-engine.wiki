@@ -7,9 +7,18 @@ Many of the common partitioning systems are hierarchical data structures or tree
 
 This paper will be exploring and comparing a few of the most commonly known ones, such as the Octree, the K-dimensional tree, and the Binary Space Partitioning tree. 
 
-*Evaluation Proposal:* Comparison of spatial partitioning techniques for use in collision detection.
+**Evaluation Proposal:** Comparison of spatial partitioning techniques for use in collision detection.
 
-## Justification
+## Justification <cite the ever-living shit out of it>
+Space partitioning is not an oft important topic in collision detection & physics in recent years (or perhaps the last decade) due to the topic <using my own words here, need to replace> considered solved due to existing methods being very optimized already, often in the early 2000s, and due to physics and related calculations being offloaded to the GPU, the ever-increasing powerhouse. This has been demonstrated by NVIDIA PhysX and Havok Physics, two of the most prominent physics engines available. 
+
+However, space partitioning is still relevant, even in GPU calculations, as one of the space partitioning's strengths is that tree traversal can be parallelized, and therefore offloaded to the GPU as well. This allows partitioning techniques to be used in areas such as physics and graphics. The most notable topic currently is ray-tracing.
+
+# Background
+## Octree
+## K-d Tree
+## BSP Tree
+## Others, not discussed
 
 # Methods
 
