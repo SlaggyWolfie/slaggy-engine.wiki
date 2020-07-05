@@ -3,9 +3,9 @@
 # Introduction
 Space partitioning, in relation to game and simulation development, has often been associated with collision detection, which owes its growth due to its involvement in computer graphics. A camera's view frustum is the most infamous example of this — it culls (or rather does not render) objects that are outside this frustum and thus saves processing power.
 
-Many of the common partitioning systems are hierarchical data structures or trees. These trees divide space, often recursively, and sort points into the sub-spaces. This allows more efficient searching for a particular point in the tree, which can be expanded to a ray passing through the tree and narrowing down where it intersects, without causing a test with every single point in the tree. For example, in big O notation, this would mean reducing complexity from O(n) to O(log n) in respect to the number of dimensions.
+Many of the common partitioning systems are hierarchical data structures or trees. These trees divide space, often recursively, and sort points into the sub-spaces. This allows more efficient searching for a particular point in the tree, which can be expanded to a ray passing through the tree and narrowing down where it intersects, without causing a test with every single point in the tree. For example, in big O notation, this would mean reducing complexity from O(n^2) to O(log n) in respect to the number of points. In regards to collision detection, the data structures can be used to store points or objects with a size and a position in space and determine if there is a possibility for a collision between two of these objects. This is known as broad-phase collision detection and is the topic of the paper.
 
-This paper will be exploring and comparing a few of the most commonly known ones, such as the Octree, the K-dimensional tree, and the Binary Space Partitioning tree. 
+This paper will be exploring and comparing a few of the most commonly known space partitioning trees, such as the Octree, the K-dimensional tree, and the Binary Space Partitioning tree. 
 
 **Evaluation Proposal:** Comparison of spatial partitioning techniques for use in collision detection.
 
@@ -16,9 +16,12 @@ However, space partitioning is still relevant, even in GPU calculations, as one 
 
 # Background
 ## Octree
-## K-d Tree
-## BSP Tree
+## K-dimensional Tree
+## Binary Space Partitioning Tree
 ## Others, not discussed
+### Grid
+### Bounding Volume Hierarchies
+### Loose Octrees
 
 # Methods
 
