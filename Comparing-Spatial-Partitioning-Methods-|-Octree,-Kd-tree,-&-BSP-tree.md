@@ -14,14 +14,15 @@ Space partitioning is not an oft important topic in collision detection & physic
 
 However, space partitioning is still relevant, even in GPU calculations, as one of the space partitioning's strengths is that tree traversal can be parallelized, and therefore offloaded to the GPU as well. This allows partitioning techniques to be used in areas such as physics and graphics. The most notable topic currently is ray-tracing.
 
+# References
+## Topic
+## Specific
+
 # Background
-## Octree
-## K-dimensional Tree
-## Binary Space Partitioning Tree
-## Others, not discussed
-### Grid
-### Bounding Volume Hierarchies
-### Loose Octrees
+An octree is a 3D tree structure, whose children (or nodes) are exactly 8 in number. Octrees and their nodes distinctly have a bounding volume associated with them, almost always an axis-aligned bounding box. An octree splits into nodes along x-, y-, and z-axis. A k-dimensional tree could be considered a generalization of the octree and a specialization of a binary space partitioning (BSP) tree. Traditionally, it splits into two nodes along a principal axis and its children split along the next canonical axis (x-axis -> y-axis -> z-axis). According to tradition, the first axis it splits along is the x-axis, though after that the axis can be any of the *k* dimensions. Binary space partitioning trees, like the previous tree structures, can recursively divide itself. Unlike the k-d tree, the BSP tree can do so along any axis, however, its process of choosing that axis or even a position in space to do that is highly dependent on the developer or platform. This selection is called a partitioner or heuristic.
+
+## Other Tree Structures
+This topic explores only specifically the region-based octree, the traditional k-d tree, and the BSP tree. Other famous techniques to partition space that exist but will not be discussed are the Bounding Volume Hierarchy (BVH), the loose and linear octrees, the uniform grid, and the R trees.
 
 # Methods
 The aim is to compare how effective the Octree, K-d tree and BSP trees are against each other. Outside of inherent behaviour, such as how a tree splits, there are a few other avenues to compare: 
@@ -51,7 +52,7 @@ All three trees were implemented with a generic structure to ensure fairness and
 
 *Figure 2. K-d tree Implementation (Depth Level 7)*
 
-The octree used was region-based: an octree with a defined centre point, whose node mimic the root node. The octree is implemented recursively - it holds pointers to its children who are of the same type. The k-d tree was implemented similarly to the octree in that it stores its nodes as itself, except that its splitting heuristic relies on the traditional method: it splits along a principal axis and its children split along the next canonical axis (x-axis -> y-axis -> z-axis). The first axis it splits along is the x-axis. 
+The octree used was region-based: an octree with a defined centre point, whose node mimic the root node. The octree is implemented recursively - it holds pointers to its children who are of the same type. The k-d tree was implemented similarly to the octree in that it stores its nodes as itself, except that its splitting heuristic relies on the traditional method.
 
 <img alt="BSP tree Implementation (Depth Level 7)" src="https://i.imgur.com/mwEwM7u.png" width=33%>
 
@@ -147,5 +148,3 @@ In conclusion, if a higher octree depth can be supported, it is the more efficie
 [Build & Results](https://github.com/SlaggyWolfie/slaggy-engine/releases/tag/sp-v0.2)
 
 [Source](https://github.com/SlaggyWolfie/slaggy-engine/tree/sp-v0.2)
-
-# Additional References
