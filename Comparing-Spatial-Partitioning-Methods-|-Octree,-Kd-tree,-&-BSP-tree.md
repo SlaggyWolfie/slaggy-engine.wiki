@@ -10,13 +10,17 @@ This paper will be exploring and comparing a few of the most commonly known spac
 **Evaluation Proposal:** Comparison of spatial partitioning techniques for use in collision detection.
 
 ## Justification <cite the ever-living shit out of it>
-Space partitioning is not an oft important topic in collision detection & physics in recent years (or perhaps the last decade) due to the topic <using my own words here, need to replace> considered solved due to existing methods being very optimized already, often in the early 2000s, and due to physics and related calculations being offloaded to the GPU, the ever-increasing powerhouse. This has been demonstrated by NVIDIA PhysX and Havok Physics, two of the most prominent physics engines available. 
+Space partitioning is not an oft important topic in collision detection & physics in recent years (or perhaps the last decade) due to the topic being considered solved due to existing methods being very optimized already, and due to physics and related calculations being offloaded to the GPU, the ever-increasing powerhouse. This has been demonstrated by NVIDIA PhysX and Havok Physics, two of the most prominent physics engines available. (Karras, 2019; Harada, n.d.)
 
 However, space partitioning is still relevant, even in GPU calculations, as one of the space partitioning's strengths is that tree traversal can be parallelized, and therefore offloaded to the GPU as well. This allows partitioning techniques to be used in areas such as physics and graphics. The most notable topic currently is ray-tracing.
 
 # References
 ## Topic
+* Glass, K. (2005). *Analysis of Broad-Phase Spatial Partitioning Optimisations in Collision Detection.*
+* Ericson, C. (2004). *Real-Time Collision Detection (The Morgan Kaufmann Series in Interactive 3-D Technology)* (HAR/CDR ed.). CRC Press.
 ## Specific
+* Karras, T. (2019, June 4). *Thinking Parallel, Part I: Collision Detection on the GPU.* NVIDIA Developer Blog. https://developer.nvidia.com/blog/thinking-parallel-part-i-collision-detection-gpu/
+* Harada, T. (n.d.). *Chapter 29. Real-Time Rigid Body Simulation on GPUs.* NVIDIA Developer. https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-29-real-time-rigid-body-simulation-gpus
 
 # Background
 An octree is a 3D tree structure, whose children (or nodes) are exactly 8 in number. Octrees and their nodes distinctly have a bounding volume associated with them, almost always an axis-aligned bounding box. An octree splits into nodes along x-, y-, and z-axis. A k-dimensional tree could be considered a generalization of the octree and a specialization of a binary space partitioning (BSP) tree. Traditionally, it splits into two nodes along a principal axis and its children split along the next canonical axis (x-axis -> y-axis -> z-axis). According to tradition, the first axis it splits along is the x-axis, though after that the axis can be any of the *k* dimensions. Binary space partitioning trees, like the previous tree structures, can recursively divide itself. Unlike the k-d tree, the BSP tree can do so along any axis, however, its process of choosing that axis or even a position in space to do that is highly dependent on the developer or platform. This selection is called a partitioner or heuristic.
